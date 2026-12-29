@@ -74,8 +74,8 @@ change "Show as" in the Home Assistant entity settings.
 ## Case
 
 `hardware/esp32-remote-case.3mf` contains the body and the snap lid (86 x 74 x 36 mm).
-The antenna end of the remote board faces the USB wall. The case has not been test
-printed in this version.
+The antenna end of the remote board faces the USB wall. The case has been printed
+and works.
 
 ## License
 
