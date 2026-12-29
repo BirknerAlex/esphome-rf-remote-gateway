@@ -11,7 +11,7 @@ ESP32 emulates the key presses, the remote does the transmitting.
 | Qty | Part | Notes |
 |-----|------|-------|
 | 1 | [toom radio socket adapter set, 5 pieces](https://toom.de/p/funksteckdosenadapter-set-5-teilig/9450271) | Article 9450271: 4 sockets and 1 remote, 433.92 MHz |
-| 1 | ESP32 DevKit, 30 pins, USB-C | 29 x 51.7 mm board |
+| 1 | [ELEGOO ESP-WROOM-32 development board](https://www.amazon.de/dp/B0D8T5XD3P), USB-C | 30 pins, 29 x 51.7 mm |
 | 8 | Jumper wires with female Dupont connector | 6 signals, GND, 3V3 |
 | 1 | USB-C cable and power supply | Powers ESP32 and remote |
 | - | Solder wire 0.8 mm, Sn99.3/Cu0.7, 2 % flux | About 330 °C tip temperature |
