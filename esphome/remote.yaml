@@ -1,0 +1,68 @@
+esphome:
+  name: rf-remote
+  friendly_name: RF Remote
+  includes:
+    - remote_press.h  # must be in the same folder as this file
+  on_boot:
+    priority: 900
+    then:
+      - lambda: remote_init();
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Fallback hotspot if the WiFi connection fails
+  ap:
+    ssid: "RF Remote Fallback"
+
+captive_portal:
+
+switch:
+  - platform: template
+    name: "Socket 1"
+    optimistic: true
+    # State is saved in flash and re-sent to the socket after a reboot
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: remote_press(PIN_A_ON);
+    turn_off_action:
+      - lambda: remote_press(PIN_A_OFF);
+  - platform: template
+    name: "Socket 2"
+    optimistic: true
+    # State is saved in flash and re-sent to the socket after a reboot
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: remote_press(PIN_B_ON);
+    turn_off_action:
+      - lambda: remote_press(PIN_B_OFF);
+  - platform: template
+    name: "Socket 3"
+    optimistic: true
+    # State is saved in flash and re-sent to the socket after a reboot
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: remote_press(PIN_A_ON, PIN_C_COMMON);
+    turn_off_action:
+      - lambda: remote_press(PIN_A_OFF, PIN_C_COMMON);
+  - platform: template
+    name: "Socket 4"
+    optimistic: true
+    # State is saved in flash and re-sent to the socket after a reboot
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: remote_press(PIN_B_ON, PIN_C_COMMON);
+    turn_off_action:
+      - lambda: remote_press(PIN_B_OFF, PIN_C_COMMON);
