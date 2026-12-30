@@ -3,7 +3,7 @@
 #include "driver/gpio.h"
 #include "esp_timer.h"
 
-// Wiring (see remote_solder_points.png)
+// Wiring (see docs/wiring.png)
 static const gpio_num_t PIN_COMMON = GPIO_NUM_18;  // point 1
 static const gpio_num_t PIN_A_ON = GPIO_NUM_19;    // point 2
 static const gpio_num_t PIN_A_OFF = GPIO_NUM_21;   // point 3
